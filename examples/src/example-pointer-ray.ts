@@ -1,4 +1,4 @@
-import { quat, type Vec3, vec3 } from 'math';
+import { EulerOrder, quat, type Vec3, vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import type { RigidBody, Shape } from 'crashcat';
@@ -230,7 +230,7 @@ for (let i = 0; i < N; i++) {
     const randomX = Math.random() * Math.PI * 2;
     const randomY = Math.random() * Math.PI * 2;
     const randomZ = Math.random() * Math.PI * 2;
-    quat.fromEuler(rotation, [randomX, randomY, randomZ, 'xyz']);
+    quat.fromEuler(rotation, [randomX, randomY, randomZ, EulerOrder.XYZ]);
 
     // random angular velocity (slow rotation) - applied manually each frame
     const angularVelocity = vec3.fromValues(

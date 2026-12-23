@@ -33,7 +33,7 @@ import {
 } from 'crashcat';
 import * as debugRenderer from './debug/debug-renderer';
 import type GUI from 'lil-gui';
-import { euler, quat, type Vec3, vec3 } from 'math';
+import { EulerOrder, euler, quat, type Vec3, vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import * as debugUI from './debug/debug-ui';
@@ -350,7 +350,7 @@ addScene('Box x Triangle Mesh Floor', () => {
         objectLayer: OBJECT_LAYER_MOVING,
         motionType: MotionType.DYNAMIC,
         position: [0, 5, 0],
-        quaternion: quat.fromDegrees(quat.create(), 0, 0, 0, 'yxz'),
+        quaternion: quat.fromDegrees(quat.create(), 0, 0, 0, EulerOrder.YXZ),
         restitution: 0, //.3,
         friction: 0.5,
         motionQuality: MotionQuality.LINEAR_CAST,
@@ -424,7 +424,7 @@ addScene('Sphere x Box Edge', () => {
         angularDamping: 0,
     });
     const q1 = quat.create();
-    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, 'xyz'));
+    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, EulerOrder.XYZ));
     rigidBody.setTransform(world, body1, body1.position, q1, false);
     vec3.set(body1.motionProperties.linearVelocity, 5, 0, 0);
 
@@ -468,8 +468,8 @@ addScene('Sphere x Box Corner', () => {
     const q1 = quat.create();
     const q2 = quat.create();
     const q3 = quat.create();
-    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, 'xyz'));
-    quat.fromEuler(q2, euler.fromValues(0, 0, Math.PI * 0.25, 'xyz'));
+    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, EulerOrder.XYZ));
+    quat.fromEuler(q2, euler.fromValues(0, 0, Math.PI * 0.25, EulerOrder.XYZ));
     quat.multiply(q3, q1, q2);
     rigidBody.setTransform(world, body1, body1.position, q3, false);
     vec3.set(body1.motionProperties.linearVelocity, 5, 0, 0);
@@ -549,7 +549,7 @@ addScene('Box x Box Edge', () => {
         angularDamping: 0,
     });
     const q1 = quat.create();
-    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, 'xyz'));
+    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, EulerOrder.XYZ));
     rigidBody.setTransform(world, body1, body1.position, q1, false);
     vec3.set(body1.motionProperties.linearVelocity, 5, 0, 0);
 
@@ -592,8 +592,8 @@ addScene('Box x Box Corner', () => {
     const q1 = quat.create();
     const q2 = quat.create();
     const q3 = quat.create();
-    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, 'xyz'));
-    quat.fromEuler(q2, euler.fromValues(0, 0, Math.PI * 0.25, 'xyz'));
+    quat.fromEuler(q1, euler.fromValues(0, Math.PI * 0.25, 0, EulerOrder.XYZ));
+    quat.fromEuler(q2, euler.fromValues(0, 0, Math.PI * 0.25, EulerOrder.XYZ));
     quat.multiply(q3, q1, q2);
     rigidBody.setTransform(world, body1, body1.position, q3, false);
     vec3.set(body1.motionProperties.linearVelocity, 5, 0, 0);
@@ -610,8 +610,8 @@ addScene('Box x Box Corner', () => {
     const q4 = quat.create();
     const q5 = quat.create();
     const q6 = quat.create();
-    quat.fromEuler(q4, euler.fromValues(0, -Math.PI * 0.25, 0, 'xyz'));
-    quat.fromEuler(q5, euler.fromValues(0, 0, -Math.PI * 0.25, 'xyz'));
+    quat.fromEuler(q4, euler.fromValues(0, -Math.PI * 0.25, 0, EulerOrder.XYZ));
+    quat.fromEuler(q5, euler.fromValues(0, 0, -Math.PI * 0.25, EulerOrder.XYZ));
     quat.multiply(q6, q4, q5);
     rigidBody.setTransform(world, body2, body2.position, q6, false);
     vec3.set(body2.motionProperties.linearVelocity, -5, 0, 0);
@@ -804,7 +804,7 @@ addScene('Capsule Edge x Sphere', () => {
     });
     // Rotate capsule to be horizontal (along X axis)
     const q = quat.create();
-    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 2, 'xyz'));
+    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 2, EulerOrder.XYZ));
     rigidBody.setTransform(world, capsuleBody, capsuleBody.position, q, false);
     // Give it a leftward velocity
     vec3.set(capsuleBody.motionProperties.linearVelocity, -5, 0, 0);
@@ -834,7 +834,7 @@ addScene('Capsule Top x Box Edge', () => {
         position: [3, 1, 0], // right and raised
     });
     const q = quat.create();
-    quat.fromEuler(q, euler.fromValues(0, Math.PI * 0.25, 0, 'xyz'));
+    quat.fromEuler(q, euler.fromValues(0, Math.PI * 0.25, 0, EulerOrder.XYZ));
     rigidBody.setTransform(world, boxBody, boxBody.position, q, false);
 
     // Capsule (dynamic, left, vertical, moving right)
@@ -883,14 +883,14 @@ addScene('Tilted Capsule x Static Box Floor', () => {
         objectLayer: OBJECT_LAYER_MOVING,
         motionType: MotionType.DYNAMIC,
         position: [0, 3, 0],
-        quaternion: quat.fromDegrees(quat.create(), 0, 0, 45, 'xyz'),
+        quaternion: quat.fromDegrees(quat.create(), 0, 0, 45, EulerOrder.XYZ),
         linearDamping: 0,
         angularDamping: 0,
     });
 
     // Tilt the capsule 45° around Z
     const q = quat.create();
-    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 4, 'xyz'));
+    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 4, EulerOrder.XYZ));
     rigidBody.setTransform(world, capsuleBody, capsuleBody.position, q, false);
 
     return { world };
@@ -933,7 +933,7 @@ addScene('Tilted Box x Static Box Floor', () => {
 
     // Tilt the box
     const q = quat.create();
-    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 3, 'xyz'));
+    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 3, EulerOrder.XYZ));
     rigidBody.setTransform(world, boxBody, boxBody.position, q, false);
 
     return { world };
@@ -1078,7 +1078,7 @@ addScene('Tilted Box Falls onto Dynamic Box', () => {
 
     // Tilt the falling box
     const q = quat.create();
-    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 3, 'xyz'));
+    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 3, EulerOrder.XYZ));
     rigidBody.setTransform(world, tiltedBox, tiltedBox.position, q, false);
 
     return { world };
@@ -1122,7 +1122,7 @@ addScene('Tilted Box Falls onto Static Box', () => {
 
     // Tilt the falling box
     const q = quat.create();
-    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 3, 'xyz'));
+    quat.fromEuler(q, euler.fromValues(0, 0, Math.PI / 3, EulerOrder.XYZ));
     rigidBody.setTransform(world, tiltedBox, tiltedBox.position, q, false);
 
     return { world };
@@ -2217,7 +2217,7 @@ addScene('SwingTwist Ragdoll Shoulder', () => {
     });
     // Capsule oriented along X axis (rotate 90° around Z)
     const armRotation = quat.create();
-    quat.fromEuler(armRotation, euler.fromValues(0, 0, Math.PI / 2, 'xyz'));
+    quat.fromEuler(armRotation, euler.fromValues(0, 0, Math.PI / 2, EulerOrder.XYZ));
     rigidBody.setTransform(world, upperArm, upperArm.position, armRotation, false);
 
     // Shoulder joint with realistic limits
@@ -2342,7 +2342,7 @@ addScene('Cone Constraint', () => {
         objectLayer: OBJECT_LAYER_MOVING,
         motionType: MotionType.DYNAMIC,
         position: [0, 3, 0], // hanging below anchor
-        quaternion: quat.fromDegrees(quat.create(), 0, 0, 0, 'xyz'), // aligned with Y axis
+        quaternion: quat.fromDegrees(quat.create(), 0, 0, 0, EulerOrder.XYZ), // aligned with Y axis
     });
 
     arm.motionProperties.linearVelocity[0] = 10;
@@ -2469,7 +2469,7 @@ addScene('SixDOF Constraint', () => {
         objectLayer: OBJECT_LAYER_MOVING,
         motionType: MotionType.DYNAMIC,
         position: [0, 3.5, 0],
-        quaternion: quat.fromDegrees(quat.create(), 0, 0, 90, 'xyz'), // horizontal
+        quaternion: quat.fromDegrees(quat.create(), 0, 0, 90, EulerOrder.XYZ), // horizontal
     });
 
     // Z rotation free (like a hinge), everything else fixed
@@ -2904,7 +2904,7 @@ addScene('Enhanced Internal Edge Removal', () => {
 
         // sloped plane (45 degrees)
         const slopeQuat = quat.create();
-        quat.fromEuler(slopeQuat, euler.fromValues(Math.PI / 4, 0, 0, 'xyz'));
+        quat.fromEuler(slopeQuat, euler.fromValues(Math.PI / 4, 0, 0, EulerOrder.XYZ));
 
         rigidBody.create(world, {
             shape: flatMesh,

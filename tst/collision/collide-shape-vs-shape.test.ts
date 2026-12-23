@@ -1,4 +1,4 @@
-import { euler, quat, vec3 } from 'math';
+import { EulerOrder, euler, quat, vec3 } from 'math';
 import { describe, expect, test } from 'vitest';
 import {
     AnyCollideShapeCollector,
@@ -1531,7 +1531,7 @@ describe('collideShapeVsShape - Sphere vs Triangle Mesh (specialized path)', () 
         const posB = vec3.fromValues(0, 0, 0);
         // Rotate 90 degrees around X axis (triangle now in XZ plane)
         const quatB = quat.create();
-        quat.fromEuler(quatB, euler.fromDegrees(euler.create(), 90, 0, 0, 'xyz'));
+        quat.fromEuler(quatB, euler.fromDegrees(euler.create(), 90, 0, 0, EulerOrder.XYZ));
         const scaleB = vec3.fromValues(1, 1, 1);
 
         const collector = createAllCollideShapeCollector();

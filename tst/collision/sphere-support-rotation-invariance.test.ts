@@ -1,4 +1,4 @@
-import { mat4, quat, vec3 } from 'math';
+import { EulerOrder, mat4, quat, vec3 } from 'math';
 import { describe, expect, test } from 'vitest';
 import { sphere } from '../../src';
 import { createSupport, SupportFunctionMode, setSphereSupport } from '../../src/collision/support';
@@ -100,7 +100,7 @@ describe('sphere support is rotation invariant', () => {
                 const transform = i === 0 ? null : mat4.create();
                 if (transform) {
                     const q = quat.create();
-                    quat.fromDegrees(q, i * 41 + 13, i * 67 + 29, i * 23 + 5, 'xyz');
+                    quat.fromDegrees(q, i * 41 + 13, i * 67 + 29, i * 23 + 5, EulerOrder.XYZ);
                     mat4.fromRotationTranslation(transform, q, [0.4 * i - 0.6, 0.35, -0.2 * i]);
                 }
 
@@ -133,7 +133,7 @@ describe('sphere support is rotation invariant', () => {
         const support = createSupport();
         setSphereSupport(support, shape, SupportFunctionMode.INCLUDE_CONVEX_RADIUS, UNIT);
         const q = quat.create();
-        quat.fromDegrees(q, 31, 57, 12, 'xyz');
+        quat.fromDegrees(q, 31, 57, 12, EulerOrder.XYZ);
         const transform = mat4.create();
         const centre: [number, number, number] = [1.25, -0.5, 0.75];
         mat4.fromRotationTranslation(transform, q, centre);

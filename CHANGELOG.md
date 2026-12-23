@@ -8,7 +8,7 @@
 - feat: `dbvt.walk` now takes `world` first (`walk(world, dbvt, visitor)`), matching the other dbvt traversals
 - refactor(dbvt): packed node layout documented in a file header, dead pooled-body guards and a redundant free-list node reset dropped, `insertLeaf` descent simplified, packed-bounds helpers renamed (`bEmpty` -> `setNodeBoundsEmpty`, `bContainsNode` -> `nodeBoundsContainsNode`, etc.)
 - perf: analytic sphere-vs-box narrowphase (`collideSphereVsBox`) replaces GJK/EPA for sphere/box pairs
-- chore: `mathcat` dependency renamed to `math` (API-compatible reimagining), imports updated to `math`/`math/shapes`
+- chore: `mathcat` dependency renamed to `math` (`^0.2.0`, mostly API-compatible reimagining), imports updated to `math`/`math/shapes`. euler orders are now `EulerOrder.XYZ` rather than `'xyz'`
 - perf: body-pair cache hits build contact constraints straight from the cached manifold (`addContactConstraintFromCache`) instead of rebuilding and re-matching a world-space one
 - perf: world inverse inertia is memoised per body per step (`motionProperties.getWorldInverseInertia`); torque integration uses the vector form and skips torque-free bodies
 - fix(triangle-mesh): every query against a scaled mesh ran in the wrong space — ray casts returned wrong fractions, and convex and sphere collides and casts missed hits entirely. all of them now run in the mesh's unscaled local space

@@ -1,5 +1,5 @@
 import type { Quat, Vec3 } from 'math';
-import { euler, mat3, mat4, quat, vec3 } from 'math';
+import { EulerOrder, euler, mat3, mat4, quat, vec3 } from 'math';
 import type { Bodies } from '../body/bodies';
 import { type BodyId, getBodyIdIndex } from '../body/body-id';
 import { getWorldInverseInertia, STEP_STAMP_NONE } from '../body/motion-properties';
@@ -1142,7 +1142,7 @@ function solvePosition(constraint: SixDOFConstraint, bodies: Bodies, _deltaTime:
             constraint.limitMin[SixDOFAxis.ROTATION_X],
             constraint.limitMin[SixDOFAxis.ROTATION_Y],
             constraint.limitMin[SixDOFAxis.ROTATION_Z],
-            'zyx',
+            EulerOrder.ZYX,
         );
         const rotLimitsMin = quat.fromEuler(_solvePosition_rotLimitsMin, rotLimitsMinEuler);
         const constraintToBody1WithOffset = _solvePosition_constraintToBody1WithOffset;

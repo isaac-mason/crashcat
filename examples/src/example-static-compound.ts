@@ -14,7 +14,7 @@ import {
     updateWorld,
 } from 'crashcat';
 import * as debugRenderer from './debug/debug-renderer';
-import { euler, quat, vec3 } from 'math';
+import { EulerOrder, euler, quat, vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import * as debugUI from './debug/debug-ui';
@@ -155,7 +155,7 @@ for (let i = 0; i < numTrusses; i++) {
             const tiltAngle = Math.atan2(1.5, nextXPos - xPos);
 
             const crossQuat = quat.create();
-            quat.fromEuler(crossQuat, euler.fromValues(tiltAngle, angle, 0, 'xyz'));
+            quat.fromEuler(crossQuat, euler.fromValues(tiltAngle, angle, 0, EulerOrder.XYZ));
 
             children.push({
                 shape: box.create({

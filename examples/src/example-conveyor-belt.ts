@@ -1,4 +1,4 @@
-import { euler, quat, vec3, type Vec3 } from 'math';
+import { EulerOrder, euler, quat, vec3, type Vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import {
@@ -183,9 +183,9 @@ for (let i = 0; i < 4; i++) {
     const friction = 0.25 * (i + 1);
 
     // rotate belt around Y axis (90 degrees each iteration)
-    const rot1 = quat.fromEuler(quat.create(), euler.fromValues(0, (0.5 * Math.PI * i), 0, 'xyz'));
+    const rot1 = quat.fromEuler(quat.create(), euler.fromValues(0, (0.5 * Math.PI * i), 0, EulerOrder.XYZ));
     // slight upward tilt (1 degree)
-    const rot2 = quat.fromEuler(quat.create(), euler.fromValues(Math.PI / 180, 0, 0, 'xyz'));
+    const rot2 = quat.fromEuler(quat.create(), euler.fromValues(Math.PI / 180, 0, 0, EulerOrder.XYZ));
     const rotation = quat.multiply(quat.create(), rot1, rot2);
 
     // position belt along its rotated axis
@@ -246,7 +246,7 @@ for (let i = 0; i <= 10; i++) {
 }
 
 // create 2 cylinders (axles for dynamic belt)
-const cylinderRotation = quat.fromEuler(quat.create(), euler.fromValues(0, 0, Math.PI / 2, 'xyz'));
+const cylinderRotation = quat.fromEuler(quat.create(), euler.fromValues(0, 0, Math.PI / 2, EulerOrder.XYZ));
 rigidBody.create(world, {
     shape: cylinder.create({ halfHeight: 6.0, radius: 1.0 }),
     objectLayer: OBJECT_LAYER_MOVING,
