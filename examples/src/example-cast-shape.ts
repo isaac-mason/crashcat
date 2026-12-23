@@ -24,7 +24,7 @@ import * as debugRenderer from './debug/debug-renderer';
 import { createShapeHelper } from './debug/shape-helpers';
 import GUI from 'lil-gui';
 import type { Quat, Vec3 } from 'math';
-import { euler, quat, vec3 } from 'math';
+import { EulerOrder, euler, quat, vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import * as debugUI from './debug/debug-ui';
@@ -154,7 +154,7 @@ function createShapeCasterObject(shapeType: CastShapeType): ShapeCasterObject {
 
     // random initial rotation as quaternion (source of truth)
     const quaternion = quat.create();
-    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, Math.random() * 10, 'xyz'));
+    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, Math.random() * 10, EulerOrder.XYZ));
 
     // random rotation speeds
     const rotationSpeed = vec3.fromValues(
@@ -188,7 +188,7 @@ function updateShapeCasterObject(sc: ShapeCasterObject) {
             sc.rotationSpeed[0] * params.shapecasters.speed * state.deltaTime,
             sc.rotationSpeed[1] * params.shapecasters.speed * state.deltaTime,
             sc.rotationSpeed[2] * params.shapecasters.speed * state.deltaTime,
-            'xyz',
+            EulerOrder.XYZ,
         ),
     );
     quat.multiply(sc.quaternion, sc.quaternion, _deltaQuat);
@@ -447,7 +447,7 @@ function addMesh() {
 
     // Initial rotation as quaternion (source of truth)
     const quaternion = quat.create();
-    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, 0, 'xyz'));
+    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, 0, EulerOrder.XYZ));
 
     // Position (will be set by updateFromOptions)
     const position = vec3.create();
@@ -553,7 +553,7 @@ function render() {
                 meshObj.rotationSpeed[0] * params.mesh.speed * state.deltaTime,
                 meshObj.rotationSpeed[1] * params.mesh.speed * state.deltaTime,
                 meshObj.rotationSpeed[2] * params.mesh.speed * state.deltaTime,
-                'xyz',
+                EulerOrder.XYZ,
             ),
         );
         quat.multiply(meshObj.quaternion, meshObj.quaternion, _deltaQuat);

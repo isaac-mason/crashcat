@@ -1,5 +1,5 @@
 import GUI from 'lil-gui';
-import { quat, vec3 } from 'math';
+import { EulerOrder, quat, vec3 } from 'math';
 import * as THREE from 'three';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
@@ -129,12 +129,12 @@ function createTestShape(type: ShapeOption) {
                     {
                         shape: box.create({ halfExtents: vec3.fromValues(0.8, 0.5, 0.8) }),
                         position: vec3.fromValues(-1.2, 0.8, 0),
-                        quaternion: quat.fromDegrees(quat.create(), 0, 45, 0, 'zyx'),
+                        quaternion: quat.fromDegrees(quat.create(), 0, 45, 0, EulerOrder.ZYX),
                     },
                     {
                         shape: box.create({ halfExtents: vec3.fromValues(0.6, 0.7, 0.6) }),
                         position: vec3.fromValues(1.0, -0.6, 0),
-                        quaternion: quat.fromDegrees(quat.create(), 30, -30, 15, 'zyx'),
+                        quaternion: quat.fromDegrees(quat.create(), 30, -30, 15, EulerOrder.ZYX),
                     }
                 ],
             });
@@ -145,12 +145,12 @@ function createTestShape(type: ShapeOption) {
                     {
                         shape: box.create({ halfExtents: vec3.fromValues(0.8, 0.5, 0.8) }),
                         position: vec3.fromValues(-1.2, 0.8, 0),
-                        quaternion: quat.fromDegrees(quat.create(), 0, 45, 0, 'zyx'),
+                        quaternion: quat.fromDegrees(quat.create(), 0, 45, 0, EulerOrder.ZYX),
                     },
                     {
                         shape: box.create({ halfExtents: vec3.fromValues(0.6, 0.7, 0.6) }),
                         position: vec3.fromValues(1.0, -0.6, 0),
-                        quaternion: quat.fromDegrees(quat.create(), 30, -30, 15, 'zyx'),
+                        quaternion: quat.fromDegrees(quat.create(), 30, -30, 15, EulerOrder.ZYX),
                     }
                 ],
             });
@@ -161,7 +161,7 @@ function createTestShape(type: ShapeOption) {
             return transformed.create({
                 shape: box.create({ halfExtents: vec3.fromValues(1, 1, 1) }),
                 position: vec3.fromValues(0, 0, 0),
-                quaternion: quat.fromDegrees(quat.create(), 25, 30, 45, 'zyx'),
+                quaternion: quat.fromDegrees(quat.create(), 25, 30, 45, EulerOrder.ZYX),
             });
         default:
             return sphere.create({ radius: 1.0 });

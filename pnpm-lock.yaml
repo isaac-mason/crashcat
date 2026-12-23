@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       math:
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.2.0
+        version: 0.2.0
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.2.0
@@ -2664,8 +2664,8 @@ packages:
       uc.micro: 2.1.0
     dev: true
 
-  /math@0.1.0:
-    resolution: {integrity: sha512-hq5KkLblFiR8OO8ZYqPK02mBqrXuxJ6hwvhL3ZM9OFkAR82/20n4H768SWl4yVVrufh8VijEm42D4V9N8hDa2g==}
+  /math@0.2.0:
+    resolution: {integrity: sha512-RMsD7CsNgZa2v3ZwTMDb+zp36su72rjn8q3AOcbOXoD6CcPjuQgfcwC/3+/fKraP9r2SX6q6PRCq6w4vKDEOIg==}
     dev: false
 
   /mdurl@2.0.0:

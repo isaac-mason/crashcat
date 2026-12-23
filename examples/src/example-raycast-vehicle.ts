@@ -19,7 +19,7 @@ import {
 } from 'crashcat';
 import * as debugRenderer from './debug/debug-renderer';
 import type { Mat4, Quat, Vec3 } from 'math';
-import { mat4, quat, vec3 } from 'math';
+import { EulerOrder, mat4, quat, vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import * as debugUI from './debug/debug-ui';
@@ -1317,7 +1317,7 @@ const chassisBody = rigidBody.create(world, {
     objectLayer: OBJECT_LAYER_MOVING,
     motionType: MotionType.DYNAMIC,
     position: vec3.fromValues(-16, 10, 90),
-    quaternion: quat.fromDegrees(quat.create(), 0, -60, 0, 'yxz'),
+    quaternion: quat.fromDegrees(quat.create(), 0, -60, 0, EulerOrder.YXZ),
     mass: 150,
     restitution: 0,
     friction: 0.5,

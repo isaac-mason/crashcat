@@ -1,6 +1,6 @@
 import GUI from 'lil-gui';
 import type { Quat, Vec3 } from 'math';
-import { euler, quat, vec3 } from 'math';
+import { EulerOrder, euler, quat, vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
@@ -125,7 +125,7 @@ function createRaycasterObject(): RaycasterObject {
 
     // random initial rotation as quaternion (source of truth)
     const quaternion = quat.create();
-    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, Math.random() * 10, 'xyz'));
+    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, Math.random() * 10, EulerOrder.XYZ));
 
     // random rotation speeds
     const rotationSpeed = vec3.fromValues(
@@ -156,7 +156,7 @@ function updateRaycasterObject(rc: RaycasterObject) {
             rc.rotationSpeed[0] * params.raycasters.speed * state.deltaTime,
             rc.rotationSpeed[1] * params.raycasters.speed * state.deltaTime,
             rc.rotationSpeed[2] * params.raycasters.speed * state.deltaTime,
-            'xyz',
+            EulerOrder.XYZ,
         ),
     );
     quat.multiply(rc.quaternion, rc.quaternion, _deltaQuat);
@@ -374,7 +374,7 @@ function addMesh() {
 
     // Initial rotation as quaternion (source of truth)
     const quaternion = quat.create();
-    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, 0, 'xyz'));
+    quat.fromEuler(quaternion, euler.fromValues(Math.random() * 10, Math.random() * 10, 0, EulerOrder.XYZ));
 
     // Position (will be set by updateFromOptions)
     const position = vec3.create();
@@ -484,7 +484,7 @@ function render() {
                 meshObj.rotationSpeed[0] * params.mesh.speed * state.deltaTime,
                 meshObj.rotationSpeed[1] * params.mesh.speed * state.deltaTime,
                 meshObj.rotationSpeed[2] * params.mesh.speed * state.deltaTime,
-                'xyz',
+                EulerOrder.XYZ,
             ),
         );
         quat.multiply(meshObj.quaternion, meshObj.quaternion, _deltaQuat);

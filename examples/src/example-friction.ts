@@ -14,7 +14,7 @@ import {
     updateWorld,
 } from 'crashcat';
 import * as debugRenderer from './debug/debug-renderer';
-import { euler, quat, vec3 } from 'math';
+import { EulerOrder, euler, quat, vec3 } from 'math';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/Addons.js';
 import * as debugUI from './debug/debug-ui';
@@ -181,7 +181,7 @@ for (let i = 0; i < numBoxes; i++) {
 }
 
 // Row 3: Capsules (rotated to lie on side so they roll) - right of boxes
-const capsuleRotation = quat.fromEuler(quat.create(), euler.fromValues(0, 0, Math.PI / 2, 'zyx')); // rotate 90 degrees around Z
+const capsuleRotation = quat.fromEuler(quat.create(), euler.fromValues(0, 0, Math.PI / 2, EulerOrder.ZYX)); // rotate 90 degrees around Z
 for (let i = 0; i < numBoxes; i++) {
     const friction = frictionValues[i];
     const xPos = rowWidth / 2 + spacing + spacing * i; // right of boxes with gap

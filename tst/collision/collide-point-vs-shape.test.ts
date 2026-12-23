@@ -1,4 +1,4 @@
-import { euler, quat, vec3 } from 'math';
+import { EulerOrder, euler, quat, vec3 } from 'math';
 import { describe, expect, test } from 'vitest';
 import {
     box,
@@ -375,7 +375,7 @@ describe('collidePointVsShape - Box', () => {
         const point = vec3.fromValues(1.4, 0, 0); // would be outside unrotated box
         const pos = vec3.fromValues(0, 0, 0);
         const rot = quat.create();
-        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 45, 0, 'xyz'));
+        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 45, 0, EulerOrder.XYZ));
         const scale = vec3.fromValues(1, 1, 1);
 
         const collector = createAnyCollidePointCollector();
@@ -401,7 +401,7 @@ describe('collidePointVsShape - Box', () => {
         const point = vec3.fromValues(0.5, 0, 0); // inside box
         const pos = vec3.fromValues(0, 0, 0);
         const rot = quat.create();
-        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 90, 0, 'xyz'));
+        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 90, 0, EulerOrder.XYZ));
         const scale = vec3.fromValues(1, 1, 1);
 
         const collector = createAnyCollidePointCollector();
@@ -503,7 +503,7 @@ describe('collidePointVsShape - Box', () => {
         const point = vec3.fromValues(11, 5, 3); // inside translated+rotated box
         const pos = vec3.fromValues(10, 5, 3);
         const rot = quat.create();
-        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 45, 0, 'xyz'));
+        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 45, 0, EulerOrder.XYZ));
         const scale = vec3.fromValues(1, 1, 1);
 
         const collector = createAnyCollidePointCollector();
@@ -788,7 +788,7 @@ scale[0], scale[1], scale[2],
         const point = vec3.fromValues(0, 0, 0); // center
         const pos = vec3.fromValues(0, 0, 0);
         const rot = quat.create();
-        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 45, 0, 'xyz'));
+        quat.fromEuler(rot, euler.fromDegrees(euler.create(), 0, 45, 0, EulerOrder.XYZ));
         const scale = vec3.fromValues(1, 1, 1);
 
         const collector = createAnyCollidePointCollector();
@@ -1081,7 +1081,7 @@ describe('collidePointVsShape - TransformedShape', () => {
 
     test('should detect point inside transformed and rotated box', () => {
         const innerBox = box.create({ halfExtents: vec3.fromValues(1, 1, 1) });
-        const rotation = quat.fromEuler(quat.create(), euler.fromValues(0, Math.PI / 4, 0, 'xyz'));
+        const rotation = quat.fromEuler(quat.create(), euler.fromValues(0, Math.PI / 4, 0, EulerOrder.XYZ));
 
         const transformedShape = transformed.create({
             shape: innerBox,
