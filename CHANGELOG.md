@@ -2,13 +2,15 @@
 
 ## v0.0.6 (Unreleased)
 
-- feat: the `crashcat/three` entrypoint is removed. the three.js debug renderer and shape helpers now live in the examples (`examples/src/debug/`) - copy them into your project if you use them. alternatively, the renderer-agnostic `debug.*` api in `crashcat` returns flat line buffers (`vertices`, `colors`, `numLines`) for bodies, contacts, contact constraints and joints, which you can draw with a few reused `THREE.LineSegments` - see [`examples/src/example-debug.ts`](./examples/src/example-debug.ts)
+- feat: replace `mathcat` dependency with the mostly API-compatible `math` package (`^0.2.0`)
+  - crashcat's own api takes quaternions, not euler angles, but if you use `mathcat` alongside crashcat and move to `math` too: euler orders are now `EulerOrder.XYZ` rather than `'xyz'`, e.g. `quat.fromEuler(q, [x, y, z, EulerOrder.XYZ])`, and the order is no longer optional
+  - shapes such as `box3` are imported from `math/shapes`
+- feat: the `crashcat/three` entrypoint is removed. `three` is no longer a peer dependency. the three.js debug renderer and shape helpers now live in the examples (`examples/src/debug/`) - copy them into your project if you use them. alternatively, the renderer-agnostic `debug.*` api in `crashcat` returns flat line buffers (`vertices`, `colors`, `numLines`) for bodies, contacts, contact constraints and joints, which you can draw with a few reused `THREE.LineSegments` - see [`examples/src/example-debug.ts`](./examples/src/example-debug.ts)
 - fix: an inverse effective mass below the smallest normal double was treated as invertible, so a body with restricted dofs could get an infinite effective mass from a tiny rotation about a locked axis
 - fix: `gjkCastShape` reconstructed contact points from a support point it had already rejected
 - feat: `dbvt.walk` now takes `world` first (`walk(world, dbvt, visitor)`), matching the other dbvt traversals
 - refactor(dbvt): packed node layout documented in a file header, dead pooled-body guards and a redundant free-list node reset dropped, `insertLeaf` descent simplified, packed-bounds helpers renamed (`bEmpty` -> `setNodeBoundsEmpty`, `bContainsNode` -> `nodeBoundsContainsNode`, etc.)
 - perf: analytic sphere-vs-box narrowphase (`collideSphereVsBox`) replaces GJK/EPA for sphere/box pairs
-- chore: `mathcat` dependency renamed to `math` (`^0.2.0`, mostly API-compatible reimagining), imports updated to `math`/`math/shapes`. euler orders are now `EulerOrder.XYZ` rather than `'xyz'`
 - perf: body-pair cache hits build contact constraints straight from the cached manifold (`addContactConstraintFromCache`) instead of rebuilding and re-matching a world-space one
 - perf: world inverse inertia is memoised per body per step (`motionProperties.getWorldInverseInertia`); torque integration uses the vector form and skips torque-free bodies
 - fix(triangle-mesh): every query against a scaled mesh ran in the wrong space — ray casts returned wrong fractions, and convex and sphere collides and casts missed hits entirely. all of them now run in the mesh's unscaled local space
@@ -25,8 +27,12 @@
 - feat(cast): `CastRaySettings` and `CastShapeSettings` replace `collideWithBackfaces` with separate `collideWithBackfacesTriangles` and `collideWithBackfacesConvex`, and box ray casts can report exit hits
 - fix(collide): collide settings default to `collideWithBackfaces: false`, and the kcc passes its back face mode through to its collides
 - feat(collectors): the all-hit collectors can sort their hits, and the default cast `collisionTolerance` is 1e-4
-- feat: `estimateCollisionResponse` takes the `ContactSettings` in place of `combinedFriction` and `combinedRestitution`, so it honours sensors, mass and inertia scales, surface velocity and the restitution threshold, and reports friction as one impulse in the contact plane
-- feat(constraint-part): position-and-velocity motors, and damping-only springs are soft
+- feat: `estimateCollisionResponse` takes the `ContactSettings` in place of `combinedFriction` and `combinedRestitution`, so it honours sensors, mass and inertia scales, surface velocity and the restitution threshold, and reports friction as one `frictionImpulse` vector in the contact plane, in place of `tangent1`, `tangent2`, `frictionImpulse1` and `frictionImpulse2`
+- feat(constraint-part): position-and-velocity motors (`MotorState.POSITION_AND_VELOCITY`), and damping-only springs are soft
+- feat(six-dof): `motorSettings`, one `MotorSettings` per axis, replaces `motorSpringSettings`, `motorMinForceLimit` and `motorMaxForceLimit`. rotation axes take their limits from `minTorqueLimit` and `maxTorqueLimit`, and the default translation motor spring is 2 Hz rather than 10 Hz
+- feat(shapes): custom shapes (`defineShape`) take `convex: { setSupport }` in place of `category` and `setSupport`, and must provide `getMaterial`. `ShapeCategory` is removed, and `getSurfaceNormal` results no longer have a `quaternion`
+- feat(support): a `Support` holds its own `getSupport` function in place of a `kind`. `SupportKind` and the standalone `getSupport` are removed
+- feat(rigid-body): `numVelocityStepsOverride` and `numPositionStepsOverride` can be set at creation
 - feat(kcc): sweeps are inflated by the character padding, stair walks head toward the most opposing steep contact and are cancelled when they gain no height, and convex casts honour the shrunken shape setting and collision tolerance
 - fix(constraints): constraint priority must be an integer from 0 to 2^32 - 1, higher priorities solve last, and constraints of different types with equal priority solve in creation order
 - fix: kinematic bodies no longer join islands, and a static body is never active, so a sleeping body jointed to one stays asleep
@@ -34,6 +40,7 @@
 - fix(cast): reversed casts and collides swap their points, normals and materials back, closest collectors rank starting overlaps by depth, a zero-length ray inside a box is a hit at 0, and a convex cast whose normal is perpendicular to the motion is not a back face
 - fix(shapes): compounds, triangle meshes, planes, cylinders, convex hulls and wrapper shapes apply scale, rotation and centre of mass correctly, and a plane works at any pose
 - fix(manifold): pruning keeps all four points, edge-vs-face clipping runs both ways, and merging and pruning use the first hit's normal
+- fix(sphere): sphere vs sphere reports speculative contacts
 - fix(ccd): every body moves by its own shortened fraction, a contact's point comes from the manifold, and separating contacts no longer end the sweep early
 - fix(solver): warm starting runs in each island's sorted order so results no longer depend on the order contacts were found, the warm start scales by at most 4 when a step is longer than the last, and each contact acts at each body's own contact point so a speculative gap no longer lengthens friction lever arms
 - fix(sleep): each sleep test sphere grows just enough to hold its point's path, and a body a contact wakes has its own pairs found the same step, so a sleeping stack wakes whole
