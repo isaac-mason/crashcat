@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## v0.0.6 (Unreleased)
+## v0.0.6
 
 - feat: replace `mathcat` dependency with the mostly API-compatible `math` package (`^0.2.0`)
   - crashcat's own api takes quaternions, not euler angles, but if you use `mathcat` alongside crashcat and move to `math` too: euler orders are now `EulerOrder.XYZ` rather than `'xyz'`, e.g. `quat.fromEuler(q, [x, y, z, EulerOrder.XYZ])`, and the order is no longer optional
